@@ -1,83 +1,71 @@
 <template>
-  <div class="kanban-card">
-    <div class="card-header">
-      <span class="card-title">{{ title }}</span>
+  <v-card color="card" class="kanban-card" elevation="4">
+    <v-card-title class="kanban-header">
+      <div class="card-title-text">{{ title }}</div>
       <div class="card-actions">
-        <button class="icon-btn" @click="$emit('edit')">
-          <FontAwesomeIcon :icon="Icons.Pen" />
-        </button>
-        <button class="icon-btn" @click="$emit('delete')">
-          <FontAwesomeIcon :icon="Icons.Trash" />
-        </button>
+        <v-btn
+            variant="text"
+            density="comfortable"
+            size="small"
+            icon
+            @click="$emit('edit')"
+        >
+          <font-awesome-icon :icon="Icons.Pen" />
+        </v-btn>
+        <v-btn
+            variant="text"
+            density="comfortable"
+            size="small"
+            icon
+            @click="$emit('delete')"
+        >
+          <font-awesome-icon :icon="Icons.Trash" />
+        </v-btn>
       </div>
-    </div>
-    <p class="card-description">{{ description }}</p>
-  </div>
+    </v-card-title>
+
+    <v-card-text>
+      {{ description }}
+    </v-card-text>
+  </v-card>
 </template>
 
 <script setup lang="ts">
-import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
-import {Icons} from "@/components/icons/icons";
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { Icons } from '@/components/icons/icons'
 
-defineProps<{
-  title: string
-  description: string
-  id: number
-}>()
-
+defineProps<{ title: string; description: string; id: number }>()
 defineEmits(['edit', 'delete'])
 </script>
 
-<style>
+<style scoped>
 .kanban-card {
-  background-color: var(--color-light-yellow);
-  border: 1px solid var(--color-black);
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 4px var(--color-shadow);
+  border-radius: 10px;
+  margin-bottom: 16px;
   cursor: grab;
+  padding: 4px 0;
 }
 
-.card-header {
+.kanban-card:hover {
+  transform: translateY(-3px);
+}
+
+.kanban-header {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  align-items: start;
   font-weight: bold;
-  margin-bottom: 8px;
+  font-size: 1.05em;
+  padding: 14px 18px;
 }
 
-.card-title {
-  font-size: 1em;
-  word-break: break-word;
+.card-title-text {
+  min-width: 0;
+  white-space: normal;
 }
 
 .card-actions {
   display: flex;
-  gap: 8px;
-}
-
-.icon-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--color-black);
-  padding: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  transition: background 0.2s;
-}
-
-.icon-btn:hover {
-  background-color: var(--color-shadow);
-}
-
-.card-description {
-  font-size: 0.9em;
-  color: var(--color-black);
-  white-space: pre-wrap;
-  word-break: break-word;
+  gap: 2px;
 }
 </style>

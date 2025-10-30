@@ -1,26 +1,30 @@
 <template>
-  <div v-if="modelValue" class="confirm-dialog">
-    <div class="dialog-header">
-      <span>{{ title }}</span>
-      <button class="close-btn" @click="$emit('cancel')">
-        <FontAwesomeIcon :icon="Icons.Close" />
-      </button>
-    </div>
+  <v-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)" class="confirm-dialog">
+    <v-card class="confirm-card">
+      <v-card-title class="confirm-header">
+        {{ title }}
+        <v-btn icon @click="$emit('cancel')">
+          <FontAwesomeIcon :icon="Icons.Close" />
+        </v-btn>
+      </v-card-title>
 
-    <hr />
+      <v-divider></v-divider>
 
-    <p>{{ text }}</p>
+      <v-card-text>
+        <p>{{ text }}</p>
+      </v-card-text>
 
-    <div class="buttons">
-      <button class="dialog-button cancel" @click="$emit('cancel')">Annuller</button>
-      <button class="dialog-button confirm" @click="$emit('confirm')">Bekræft</button>
-    </div>
-  </div>
+      <v-card-actions class="confirm-actions">
+        <v-btn color="cancel" @click="$emit('cancel')">Annuller</v-btn>
+        <v-btn color="confirm" @click="$emit('confirm')">Bekræft</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script setup lang="ts">
-import {Icons} from "@/components/icons/icons";
-import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { Icons } from '@/components/icons/icons'
 
 defineProps<{
   modelValue: boolean
@@ -28,50 +32,35 @@ defineProps<{
   text: string
 }>()
 
-defineEmits(['confirm', 'cancel'])
+defineEmits(['update:modelValue', 'confirm', 'cancel'])
 </script>
 
 <style lang="scss">
-@import '@/assets/styles/buttons';
 
-.confirm-dialog {
-  position: fixed;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 9999;
-  border: 1px solid var(--color-black);
-  border-radius: 10px;
-  padding: 16px;
-  background: var(--color-white);
-  min-width: 350px;
-  color: var(--color-black);
-  font-family: sans-serif;
+.confirm-dialog .v-overlay__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.dialog-header {
+.confirm-card {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+}
+
+.confirm-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-weight: bold;
-  margin-bottom: 8px;
+  padding: 16px;
 }
 
-.close-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.2em;
-  cursor: pointer;
-}
-
-hr {
-  margin: 8px 0;
-}
-
-.buttons {
+.confirm-actions {
   display: flex;
-  gap: 8px;
   justify-content: flex-end;
-  margin-top: 10px;
+  gap: 12px;
+  padding-bottom: 16px;
 }
 </style>

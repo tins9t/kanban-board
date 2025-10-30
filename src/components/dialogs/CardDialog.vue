@@ -1,44 +1,50 @@
 <template>
-  <div v-if="modelValue" class="card-dialog">
-    <div class="dialog-header">
-      <span class="title">{{ dialogTitle }}</span>
-      <button class="close-btn" @click="$emit('cancel')">
-        <FontAwesomeIcon :icon="Icons.Close" />
-      </button>
-    </div>
+  <v-dialog
+      :model-value="modelValue"
+      @update:model-value="$emit('update:modelValue', $event)"
+      class="card-dialog">
+  <v-card class="card-dialog-card">
+      <v-card-title class="dialog-header">
+        {{ dialogTitle }}
+        <v-btn icon @click="$emit('cancel')">
+          <FontAwesomeIcon :icon="Icons.Close" />
+        </v-btn>
+      </v-card-title>
 
-    <hr />
+      <v-divider />
 
-    <div class="fields">
-      <label>
-        Kort titel
-        <input
-            type="text"
-            :value="title"
-            placeholder="Titel"
-            @input="$emit('update:title', ($event.target as HTMLInputElement).value)"
+      <v-card-text class="fields">
+        <v-text-field
+            :model-value="title"
+            label="Kort titel"
+            variant="outlined"
+            dense
+            hide-details
+            @update:model-value="$emit('update:title', $event)"
         />
-      </label>
-      <label>
-        Beskrivelse
-        <textarea
-            :value="description"
-            placeholder="Beskrivelse"
-            @input="$emit('update:description', ($event.target as HTMLTextAreaElement).value)"
-        ></textarea>
-      </label>
-    </div>
+        <v-textarea
+            :model-value="description"
+            label="Beskrivelse"
+            variant="outlined"
+            dense
+            rows="3"
+            hide-details
+            @update:model-value="$emit('update:description', $event)"
+        />
+      </v-card-text>
 
-    <div class="buttons">
-      <button class="dialog-button cancel" @click="$emit('cancel')">Annuller</button>
-      <button class="dialog-button confirm" @click="$emit('save', { title, description })">Gem</button>
-    </div>
-  </div>
+      <v-card-actions class="buttons">
+        <v-spacer />
+        <v-btn color="cancel" @click="$emit('cancel')">Annuller</v-btn>
+        <v-btn color="confirm" @click="$emit('save', { title, description })">Gem</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script setup lang="ts">
-import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
-import {Icons} from "@/components/icons/icons";
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { Icons } from '@/components/icons/icons'
 
 defineProps<{
   modelValue: boolean
@@ -50,72 +56,38 @@ defineProps<{
 defineEmits(['update:modelValue', 'update:title', 'update:description', 'save', 'cancel'])
 </script>
 
-<style scoped lang="scss">
-@import '@/assets/styles/buttons';
+<style lang="scss">
 
-.card-dialog {
-  position: fixed;
-  top: 30%;
-  border: 1px solid var(--color-black);
+.card-dialog .v-overlay__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-dialog-card {
+  width: 100%;
+  max-width: 500px;
   border-radius: 12px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
   padding: 16px;
-  background: var(--color-white);
-  min-width: 350px;
-  color: var(--color-black);
+}
 
-  .dialog-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: bold;
-    margin-bottom: 8px;
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-    .title {
-      font-size: 1.1em;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-    }
-  }
-
-  hr {
-    margin: 8px 0;
-  }
-
-  .fields {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
-
-    label {
-      display: flex;
-      flex-direction: column;
-
-      input,
-      textarea {
-        margin-top: 4px;
-        padding: 6px 8px;
-        border-radius: 4px;
-        border: 1px solid var(--color-black);
-        font-family: inherit;
-        font-size: 0.95em;
-      }
-
-      textarea {
-        resize: vertical;
-        min-height: 60px;
-      }
-    }
-  }
-
-  .buttons {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-  }
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px;
 }
 </style>

@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { Task } from '@/types/card'
 import { TaskStatus } from '@/types/status'
 
@@ -10,9 +10,8 @@ export function useKanban() {
         { id: 4, title: 'Skriv test', description: 'Tilføj unit tests', status: TaskStatus.Testing },
         { id: 5, title: 'Opsæt projekt', description: 'Initialiser Vue-projekt med TypeScript', status: TaskStatus.Done }
     ])
-
     const getTasksByStatus = (status: TaskStatus) =>
-        computed(() => tasks.value.filter(t => t.status === status))
+        tasks.value.filter(t => t.status === status)
 
     function addTask(title: string, description: string, status: TaskStatus = TaskStatus.Backlog) {
         const id = tasks.value.length ? Math.max(...tasks.value.map(t => t.id)) + 1 : 1

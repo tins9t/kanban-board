@@ -3,11 +3,11 @@ import { TaskStatus } from '@/types/status'
 export function useStatus() {
     function getColor(status: TaskStatus) {
         switch (status) {
-            case TaskStatus.Backlog: return 'var(--color-orange)'
-            case TaskStatus.InProgress: return 'var(--color-blue)'
-            case TaskStatus.Testing: return 'var(--color-red)'
-            case TaskStatus.Done: return 'var(--color-green)'
-            default: return 'var(--color-black)'
+            case TaskStatus.Backlog: return 'backlog'
+            case TaskStatus.InProgress: return 'inProgress'
+            case TaskStatus.Testing: return 'testing'
+            case TaskStatus.Done: return 'done'
+            default: return 'grey'
         }
     }
 
@@ -21,5 +21,7 @@ export function useStatus() {
         }
     }
 
-    return { getColor, getLabel }
+    const statuses = Object.values(TaskStatus).filter(v => typeof v === 'number') as TaskStatus[]
+
+    return { getColor, getLabel, statuses }
 }

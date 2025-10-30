@@ -1,48 +1,47 @@
 <template>
-  <div class="kanban-column" :style="{ '--column-color': color }">
-    <div class="column-header">{{ title }}</div>
-    <div class="column-body">
+  <v-sheet class="kanban-column" elevation="2" rounded="sm">
+    <v-card-title :class="['kanban-column-title', colorClass]">
+      {{ title }}
+    </v-card-title>
+
+    <v-card-text class="kanban-column-body">
       <slot></slot>
-    </div>
-  </div>
+    </v-card-text>
+  </v-sheet>
 </template>
 
 <script setup lang="ts">
-import { defineProps } from 'vue'
+import { defineProps, computed } from 'vue'
 
 const props = defineProps<{
   title: string
   color?: string
 }>()
 
-const color = props.color || 'var(--color-black)'
+const colorClass = computed(() => {
+  return props.color ? `bg-${props.color}` : 'bg-grey-lighten-3'
+})
 </script>
 
-<style>
+<style scoped>
 .kanban-column {
   width: 300px;
-  background-color: var(--color-white);
-  border: 4px solid var(--column-color);
-  border-radius: 5px;
   display: flex;
   flex-direction: column;
-  height: 100%;
   margin-right: 16px;
-  overflow: hidden;
+  border-radius: 8px;
 }
 
-.column-header {
-  padding: 12px;
+.kanban-column-title {
   font-weight: bold;
   font-size: 1.1em;
-  color: var(--color-white);
-  background-color: var(--column-color);
+  padding: 12px;
 }
 
-.column-body {
-  padding: 12px;
+.kanban-column-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  padding: 12px;
 }
 </style>

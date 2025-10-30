@@ -18,7 +18,7 @@ describe('useKanban composable', () => {
         kanban.addTask(title, description)
 
         // Assert
-        const tasks = kanban.getTasksByStatus(TaskStatus.Backlog).value
+        const tasks = kanban.getTasksByStatus(TaskStatus.Backlog)
         const addedTask = tasks.find(t => t.title === title)
         expect(addedTask).toBeDefined()
     })
@@ -30,7 +30,7 @@ describe('useKanban composable', () => {
         const description = 'Delete me'
         kanban.addTask(title, description)
 
-        const tasksBefore = kanban.getTasksByStatus(TaskStatus.Backlog).value
+        const tasksBefore = kanban.getTasksByStatus(TaskStatus.Backlog)
         const taskToDelete = tasksBefore.find(t => t.title === title)
         expect(taskToDelete).toBeDefined()
 
@@ -38,7 +38,7 @@ describe('useKanban composable', () => {
         if (taskToDelete) kanban.deleteTask(taskToDelete.id)
 
         // Assert
-        const tasksAfter = kanban.getTasksByStatus(TaskStatus.Backlog).value
+        const tasksAfter = kanban.getTasksByStatus(TaskStatus.Backlog)
         const deletedTask = tasksAfter.find(t => t.title === title)
         expect(deletedTask).toBeUndefined()
     })
