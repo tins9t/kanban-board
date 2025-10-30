@@ -25,7 +25,7 @@ describe('useKanban composable', () => {
 
     it('deletes a task correctly', () => {
 
-        // Arrange:
+        // Arrange
         const title = 'Task to Delete'
         const description = 'Delete me'
         kanban.addTask(title, description)
