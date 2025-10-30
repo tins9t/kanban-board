@@ -57,7 +57,6 @@ defineEmits(['update:modelValue', 'update:title', 'update:description', 'save', 
 </script>
 
 <style lang="scss">
-
 .card-dialog .v-overlay__content {
   display: flex;
   justify-content: center;

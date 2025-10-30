@@ -36,7 +36,6 @@ defineEmits(['update:modelValue', 'confirm', 'cancel'])
 </script>
 
 <style lang="scss">
-
 .confirm-dialog .v-overlay__content {
   display: flex;
   justify-content: center;
