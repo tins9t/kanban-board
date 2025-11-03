@@ -2,6 +2,8 @@
 
 A Kanban board built with **Vue 3** and **Vuetify**. 
 
+Project can be accessed through Github Pages: https://tins9t.github.io/kanban-board/
+
 ## Features
 
 - **Multiple columns** for different task statuses (Backlog, In Progress, Testing, Done).  
